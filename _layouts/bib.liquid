@@ -26,11 +26,18 @@
 
       {% if entry.preview %}
         {% if entry.preview contains '://' %}
-          <img class="preview d-block mx-auto z-depth-1 rounded" src="{{ entry.preview }}" alt="Preview of {{ entry.title }}">
+          {% assign preview_src = entry.preview %}
         {% else %}
-          {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
-          {% include figure.liquid loading="lazy" path=entry_path sizes="200px" class="preview d-block mx-auto z-depth-1 rounded" zoomable=true alt="Preview of {{ entry.title }}" %}
+          {% comment %} Plain <img>, not figure.liquid: includes fail inside jekyll-scholar ("Liquid error: internal"). {% endcomment %}
+          {% assign preview_src = entry.preview | prepend: '/assets/img/publication_preview/' %}
         {% endif %}
+        <img
+          class="preview d-block mx-auto z-depth-1 rounded"
+          src="{{ preview_src }}"
+          alt="Preview of {{ entry.title }}"
+          loading="lazy"
+          data-zoomable
+        >
       {% endif %}
     </div>
   {% endif %}
