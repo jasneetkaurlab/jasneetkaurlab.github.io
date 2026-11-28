@@ -205,6 +205,25 @@
     object-fit: contain;
   }
 
+  /* The theme fixes the thumbnail column to 2rem tall; let it grow with the
+     image so the preview never overlaps the title/authors. */
+  .publications ol.bibliography li .abbr {
+    height: auto;
+  }
+
+  /* Phones: stack the preview above the text, centred, with breathing room. */
+  @media (max-width: 575.98px) {
+    .publications ol.bibliography li .abbr {
+      flex: 0 0 100%;
+      max-width: 100%;
+      margin-bottom: 0.75rem;
+    }
+    .publications .preview {
+      max-width: 80%;
+      max-height: 220px;
+    }
+  }
+
   /* Adjust small thumbnail images in title */
   .small-thumbnail {
     width: 50px;
